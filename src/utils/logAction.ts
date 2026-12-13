@@ -6,11 +6,6 @@ import type { CurrentPageState } from "@/stores/currentPage";
 const serverLogAction = createServerFn({ method: "POST" })
   .validator((data: TelemetryEvent) => data)
   .handler(async ({ data }) => {
-    if (!process.env.LOG_FILE) {
-      console.error("no file name");
-      return;
-    }
-
     const ip = getRequestIP();
     const headers = getRequestHeaders();
 
