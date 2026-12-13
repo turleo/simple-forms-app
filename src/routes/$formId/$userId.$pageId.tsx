@@ -39,7 +39,7 @@ function FormPage() {
     if (form().page.find((q) => q.type === "figma") !== undefined) {
       return "w-full h-full m-2 flex flex-col";
     }
-    return "m-auto form-filled flex flex-col";
+    return "m-auto form-filled flex flex-col gap-2";
   });
   createEffect(() =>
     setCurrentPage({
