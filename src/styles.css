@@ -6,6 +6,10 @@
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css" layer(utilities);
 
-.form-filled {
-  width: clamp(3rem /* 48px */, 20rem /* 320px */, 100%);
+.textarea {
+  @apply w-full
+}
+
+.select {
+  @apply w-full
 }

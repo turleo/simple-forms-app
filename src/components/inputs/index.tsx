@@ -10,11 +10,9 @@ import ThankYou from "./thankyou";
 export default function Input(props: Question, id: string) {
   const modifiedProps = Object.create(props);
   modifiedProps.id = id;
-  let className = "form-filled";
+  let className = "w-full";
   if (props.type === "figma") {
     className = "h-[90vh]";
-  } else if (props.type === "thankyou") {
-    className = ""
   }
 
   return (
