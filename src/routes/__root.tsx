@@ -18,9 +18,11 @@ export const Route = createRootRouteWithContext()({
       { rel: "preconnect", href: "https://embed.figma.com" },
       { rel: "dns-prefetch", href: "https://figma.com" },
       { rel: "dns-prefetch", href: "https://embed.figma.com" },
+    ],
+    meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-    ],
+    ]
   }),
   shellComponent: RootComponent,
 });
