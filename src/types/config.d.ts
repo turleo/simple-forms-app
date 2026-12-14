@@ -27,7 +27,7 @@ interface RatingQuestion extends GenericQuestion {
 
 interface ThankYouQuestion extends GenericQuestion {
   type: "thankyou";
-  description: string;
+  description: string[];
 }
 
 export type Question =
