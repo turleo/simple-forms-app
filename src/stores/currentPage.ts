@@ -4,13 +4,13 @@ import serverLogAction from "@/utils/logAction";
 export type CurrentPageState = {
   formId?: string;
   userId?: string;
-  pageId?: string;
+  userFingerprint?: string;
 };
 
 const [currentPage, _setCurrentPage] = createStore({
   formId: undefined,
   userId: undefined,
-  pageId: undefined,
+  userFingerprint: undefined,
 } as CurrentPageState);
 
 function setCurrentPage(data: CurrentPageState) {

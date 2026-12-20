@@ -41,13 +41,15 @@ function FormPage() {
     }
     return "m-auto w-2xl flex flex-col gap-2";
   };
-  createEffect(() =>
+  createEffect(() => {
+    const browserId = localStorage.getItem("uid") || crypto.randomUUID();
     setCurrentPage({
       formId: params().formId,
       userId: params().userId,
-      pageId: params().pageId,
-    }),
-  );
+      userFingerprint: browserId,
+    });
+    localStorage.setItem("uid", browserId);
+  });
 
   createEffect(
     () => params().pageId,
