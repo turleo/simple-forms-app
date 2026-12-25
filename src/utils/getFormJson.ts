@@ -9,7 +9,7 @@ export const serverGetFormJson = createServerFn({ method: "POST" })
     const path = join(process.env.FORMS_LOCATION, `${safeName}.json`);
     try {
       const contents = Bun.file(path);
-      return { data: JSON.parse(await contents.text()) as QuestionPage };
+      return { data: Bun.JSON5.parse(await contents.text()) as QuestionPage };
     } catch {
       return { data: undefined };
     }
