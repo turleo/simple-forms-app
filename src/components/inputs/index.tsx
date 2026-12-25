@@ -1,7 +1,10 @@
 import { ClientOnly } from "@tanstack/solid-router";
 import { Match, Switch } from "solid-js";
 import type { Question } from "@/types/config";
+import Checkbox from "./checkbox";
 import Figma from "./figma";
+import Image from "./image";
+import Radio from "./radio";
 import Rating from "./rating";
 import Select from "./select";
 import Text from "./text";
@@ -25,7 +28,12 @@ export default function Input(props: Question, id: string) {
         <Match when={props.type === "figma"}>
           <ClientOnly>{Figma(modifiedProps)}</ClientOnly>
         </Match>
+        <Match when={props.type === "checkbox"}>
+          {Checkbox(modifiedProps)}
+        </Match>
         <Match when={props.type === "select"}>{Select(modifiedProps)}</Match>
+        <Match when={props.type === "radio"}>{Radio(modifiedProps)}</Match>
+        <Match when={props.type === "image"}>{Image(modifiedProps)}</Match>
         <Match when={props.type === "rating"}>{Rating(modifiedProps)}</Match>
         <Match when={props.type === "thankyou"}>
           {ThankYou(modifiedProps)}
