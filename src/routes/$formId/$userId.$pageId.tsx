@@ -45,25 +45,13 @@ function FormPage() {
     const browserId = localStorage.getItem("uid") || crypto.randomUUID();
     setCurrentPage({
       formId: params().formId,
+      pageId: params().pageId,
       userId: params().userId,
       userFingerprint: browserId,
     });
     localStorage.setItem("uid", browserId);
   });
 
-  createEffect(
-    () => params().pageId,
-    () => {
-      console.log(currentPage);
-      serverLogAction({
-        data: {
-          currentPage,
-          id: `${params().pageId}-page`,
-          value: "LOADED",
-        },
-      });
-    },
-  );
   return (
     <main class="w-full flex h-dvh">
       <For each={form().pages}>

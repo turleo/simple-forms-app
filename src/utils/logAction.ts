@@ -15,6 +15,6 @@ export default serverLogAction;
 
 export type TelemetryEvent = {
   currentPage: CurrentPageState;
-  id: number;
+  id: string;
   value: unknown;
 };
