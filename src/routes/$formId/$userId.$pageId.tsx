@@ -58,7 +58,7 @@ function FormPage() {
       serverLogAction({
         data: {
           currentPage,
-          id: -1,
+          id: `${params().pageId}-page`,
           value: "LOADED",
         },
       });
